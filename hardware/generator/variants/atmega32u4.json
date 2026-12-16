@@ -1,0 +1,896 @@
+{
+ "variant": "atmega32u4",
+ "mcu": "ATmega32U4",
+ "mcu_short": "32U4",
+ "rev": "2.1",
+ "project": "JetKVM_ATX_32U4",
+ "kicad_version": "10.0.9",
+ "power_nets": [
+  "GND",
+  "+5V",
+  "VKVM",
+  "VBUS"
+ ],
+ "components": [
+  {
+   "ref": "U1",
+   "lib_id": "MCU_Microchip_ATmega:ATmega32U4-A",
+   "value": "ATmega32U4-AU",
+   "footprint": "Package_QFP:TQFP-44_10x10mm_P0.8mm",
+   "uuid": "3d759b70-e4f9-489f-8c7d-34705acab9a9",
+   "pins": {
+    "1": "NC",
+    "2": "+5V",
+    "3": "USB_DM_MCU",
+    "4": "USB_DP_MCU",
+    "5": "GND",
+    "6": "UCAP",
+    "7": "VBUS",
+    "8": "NC",
+    "9": "ISP_SCK",
+    "10": "ISP_MOSI",
+    "11": "ISP_MISO",
+    "12": "NC",
+    "13": "RESET",
+    "14": "+5V",
+    "15": "GND",
+    "16": "XTAL2",
+    "17": "XTAL1",
+    "18": "NC",
+    "19": "NC",
+    "20": "EXT_TX",
+    "21": "INT_TX",
+    "22": "NC",
+    "23": "GND",
+    "24": "+5V",
+    "25": "NC",
+    "26": "NC",
+    "27": "NC",
+    "28": "I_PWR_LED",
+    "29": "I_HDD_LED",
+    "30": "O_PWR_BTN",
+    "31": "O_RST_BTN",
+    "32": "NC",
+    "33": "HWB",
+    "34": "+5V",
+    "35": "GND",
+    "36": "NC",
+    "37": "NC",
+    "38": "NC",
+    "39": "NC",
+    "40": "NC",
+    "41": "NC",
+    "42": "AREF",
+    "43": "GND",
+    "44": "+5V"
+   },
+   "note": "Opto GPIOs (Leonardo numbering): PC6=D5 O_RST_BTN, PB6=D10 O_PWR_BTN, PB5=D9 I_HDD_LED, PB4=D8 I_PWR_LED; UART1 PD2=RXD1, PD3=TXD1",
+   "mpn": "ATMEGA32U4-AU"
+  },
+  {
+   "ref": "Y1",
+   "lib_id": "Device:Crystal_GND24",
+   "value": "16MHz",
+   "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "uuid": "22ae5d0e-d437-4c35-9a80-99856db8bff4",
+   "pins": {
+    "1": "XTAL1",
+    "2": "GND",
+    "3": "XTAL2",
+    "4": "GND"
+   }
+  },
+  {
+   "ref": "C1",
+   "lib_id": "Device:C",
+   "value": "22pF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "5b59df60-993c-4a1d-9d7e-2575452096b1",
+   "pins": {
+    "1": "XTAL1",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C2",
+   "lib_id": "Device:C",
+   "value": "22pF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "e915022e-4704-4db8-acbf-b359fbf1224c",
+   "pins": {
+    "1": "XTAL2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R1",
+   "lib_id": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "51ef4a3d-3c07-4e05-86b2-fac21352bc51",
+   "pins": {
+    "1": "RESET",
+    "2": "+5V"
+   }
+  },
+  {
+   "ref": "C3",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "14964af4-a2ef-485a-8730-d6eef75b803c",
+   "pins": {
+    "1": "RESET",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "SW1",
+   "lib_id": "Switch:SW_Push",
+   "value": "Reset",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92",
+   "uuid": "cfa3d811-2617-452c-aa55-33ab7f67ae47",
+   "pins": {
+    "1": "RESET",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "D1",
+   "lib_id": "Device:D_Schottky",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "uuid": "85b90e54-948f-4ea3-bcec-076aab7114ef",
+   "pins": {
+    "1": "+5V",
+    "2": "VKVM"
+   },
+   "note": "replaces 1N4007; Schottky keeps VCC >= 4.5V needed for 16 MHz",
+   "mpn": "B5819W"
+  },
+  {
+   "ref": "D2",
+   "lib_id": "Device:D_Schottky",
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "uuid": "27e820f3-7558-421e-a401-d4f4ad706027",
+   "pins": {
+    "1": "+5V",
+    "2": "VBUS"
+   },
+   "note": "USB power OR-ing",
+   "mpn": "B5819W"
+  },
+  {
+   "ref": "C4",
+   "lib_id": "Device:C",
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "ed4bf756-b21d-49c3-adea-5f2844d6ba13",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "bulk"
+  },
+  {
+   "ref": "C5",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "0946e3b0-9a35-4a4e-a021-8b7333731d46",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "decouple U1 pin 14 VCC"
+  },
+  {
+   "ref": "C6",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "605fe1b0-75a8-44fd-8205-b66579ab3a9a",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "decouple U1 pin 34 VCC"
+  },
+  {
+   "ref": "C7",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "dee6b544-7f2c-466c-952d-5b5fff4ad639",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "decouple U1 pin 24 AVCC"
+  },
+  {
+   "ref": "C8",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "9c9bcc20-79f7-4d9c-86ec-799247c1f5fe",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "decouple U1 pin 44 AVCC + pin 2 UVCC"
+  },
+  {
+   "ref": "C9",
+   "lib_id": "Device:C",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "c8f6e08d-bca5-40d6-9bf4-b915e56e8270",
+   "pins": {
+    "1": "UCAP",
+    "2": "GND"
+   },
+   "note": "U1 pin 6 UCAP"
+  },
+  {
+   "ref": "C10",
+   "lib_id": "Device:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "uuid": "9601e6c3-fcb1-4f69-8c26-c7fe326968ea",
+   "pins": {
+    "1": "AREF",
+    "2": "GND"
+   },
+   "note": "U1 pin 42 AREF"
+  },
+  {
+   "ref": "R13",
+   "lib_id": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "32505760-3fb8-4163-9144-a6196d2f7c35",
+   "pins": {
+    "1": "HWB",
+    "2": "GND"
+   },
+   "note": "HWB low -> bootloader on reset"
+  },
+  {
+   "ref": "J7",
+   "lib_id": "Connector:USB_C_Receptacle_USB2.0_16P",
+   "value": "USB-C",
+   "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "uuid": "9eefcd50-fa42-4fbd-890b-4d7c51e2e280",
+   "pins": {
+    "A1": "GND",
+    "B1": "GND",
+    "A12": "GND",
+    "B12": "GND",
+    "A4": "VBUS",
+    "B4": "VBUS",
+    "A9": "VBUS",
+    "B9": "VBUS",
+    "A5": "CC1",
+    "B5": "CC2",
+    "A6": "USB_DP",
+    "B6": "USB_DP",
+    "A7": "USB_DM",
+    "B7": "USB_DM",
+    "A8": "NC",
+    "B8": "NC",
+    "SH": "GND"
+   },
+   "note": "programming/debug port (factory DFU or Caterina bootloader)",
+   "mpn": "HRO TYPE-C-31-M-12"
+  },
+  {
+   "ref": "R14",
+   "lib_id": "Device:R",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "8f7905e4-e3a2-410d-99af-cf68902f3c69",
+   "pins": {
+    "1": "CC1",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R15",
+   "lib_id": "Device:R",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "b90916a4-d09b-4003-9297-cca0404615c3",
+   "pins": {
+    "1": "CC2",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R16",
+   "lib_id": "Device:R",
+   "value": "22",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "0116a211-11eb-497c-8c00-26b07763ecd6",
+   "pins": {
+    "1": "USB_DP",
+    "2": "USB_DP_MCU"
+   }
+  },
+  {
+   "ref": "R17",
+   "lib_id": "Device:R",
+   "value": "22",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "3b75399c-52ef-4d4b-8f5b-7ff08ab56842",
+   "pins": {
+    "1": "USB_DM",
+    "2": "USB_DM_MCU"
+   }
+  },
+  {
+   "ref": "J2",
+   "lib_id": "Connector:AVR-ISP-6",
+   "value": "AVR-ISP",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical_SMD",
+   "uuid": "93002d49-d50f-41fa-8314-e19dd3bc1b5c",
+   "pins": {
+    "1": "ISP_MISO",
+    "2": "+5V",
+    "3": "ISP_SCK",
+    "4": "ISP_MOSI",
+    "5": "RESET",
+    "6": "GND"
+   }
+  },
+  {
+   "ref": "J1",
+   "lib_id": "Connector:RJ12",
+   "value": "JetKVM",
+   "footprint": "Connector_RJ:RJ12_Amphenol_54601-x06_Horizontal",
+   "uuid": "0a2ca98c-b04d-4fd8-b734-bfb298fe3033",
+   "pins": {
+    "1": "GND",
+    "2": "EXT_RX",
+    "3": "EXT_TX",
+    "4": "NC",
+    "5": "NC",
+    "6": "VKVM"
+   },
+   "note": "pin6 5V from JetKVM, pin3 KVM TX (3.3V), pin2 KVM RX; only through-hole part (no SMD RJ12 footprint in the KiCad library)"
+  },
+  {
+   "ref": "R2",
+   "lib_id": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "d577b9fc-32cc-4d1a-8239-357acaaff9da",
+   "pins": {
+    "1": "INT_TX",
+    "2": "EXT_RX"
+   },
+   "note": "5V->3.3V divider top"
+  },
+  {
+   "ref": "R3",
+   "lib_id": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "dfd7fd40-e5a7-4eec-9e12-2387b4dee0b4",
+   "pins": {
+    "1": "EXT_RX",
+    "2": "DIV_MID"
+   }
+  },
+  {
+   "ref": "R4",
+   "lib_id": "Device:R",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "7b09479e-af58-465c-ae4c-6792b04470ca",
+   "pins": {
+    "1": "DIV_MID",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "U2",
+   "lib_id": "Isolator:PC817",
+   "value": "PC817",
+   "footprint": "Package_DIP:SMDIP-4_W9.53mm",
+   "uuid": "500175d4-3551-4879-913c-29279ccff196",
+   "pins": {
+    "1": "U2_A",
+    "2": "GND",
+    "3": "U2_E",
+    "4": "BTN_PWR_1"
+   },
+   "mpn": "EL817S1(C)(TU)-F (or PC817 SMD gull-wing)"
+  },
+  {
+   "ref": "R5",
+   "lib_id": "Device:R",
+   "value": "220",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "4cbef42c-240b-4b7f-b305-d50c4649f571",
+   "pins": {
+    "1": "OPTO_PWR_BTN",
+    "2": "U2_A"
+   }
+  },
+  {
+   "ref": "R9",
+   "lib_id": "Device:R",
+   "value": "620",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "1df2f5aa-89fc-4c41-8767-6b4a52d1c593",
+   "pins": {
+    "1": "U2_E",
+    "2": "BTN_PWR_2"
+   }
+  },
+  {
+   "ref": "U3",
+   "lib_id": "Isolator:PC817",
+   "value": "PC817",
+   "footprint": "Package_DIP:SMDIP-4_W9.53mm",
+   "uuid": "ba5aff28-c134-4731-9ff1-22c1f3c461ef",
+   "pins": {
+    "1": "U3_A",
+    "2": "GND",
+    "3": "U3_E",
+    "4": "BTN_RST_1"
+   },
+   "mpn": "EL817S1(C)(TU)-F (or PC817 SMD gull-wing)"
+  },
+  {
+   "ref": "R6",
+   "lib_id": "Device:R",
+   "value": "220",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "6d0e2fee-2c09-4161-98e3-235ecf7e9ba7",
+   "pins": {
+    "1": "OPTO_RST_BTN",
+    "2": "U3_A"
+   }
+  },
+  {
+   "ref": "R10",
+   "lib_id": "Device:R",
+   "value": "620",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "d1b8ceae-5039-4976-8f9b-c36698a0e290",
+   "pins": {
+    "1": "U3_E",
+    "2": "BTN_RST_2"
+   }
+  },
+  {
+   "ref": "U4",
+   "lib_id": "Isolator:PC817",
+   "value": "PC817",
+   "footprint": "Package_DIP:SMDIP-4_W9.53mm",
+   "uuid": "205e861d-1b36-4d25-8c48-89ea27a37e06",
+   "pins": {
+    "1": "U4_A",
+    "2": "LED_HDD_N",
+    "3": "U4_E",
+    "4": "OPTO_HDD_LED"
+   },
+   "mpn": "EL817S1(C)(TU)-F (or PC817 SMD gull-wing)"
+  },
+  {
+   "ref": "R7",
+   "lib_id": "Device:R",
+   "value": "110",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "36ec3107-7b12-4ad3-acdc-6de452a5957b",
+   "pins": {
+    "1": "LED_HDD_P",
+    "2": "U4_A"
+   }
+  },
+  {
+   "ref": "R11",
+   "lib_id": "Device:R",
+   "value": "1.5k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "c5d2da36-2314-4352-999b-c108e0d6b7ec",
+   "pins": {
+    "1": "U4_E",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "U5",
+   "lib_id": "Isolator:PC817",
+   "value": "PC817",
+   "footprint": "Package_DIP:SMDIP-4_W9.53mm",
+   "uuid": "547ecb40-9080-4fab-8778-89fecc49e7cd",
+   "pins": {
+    "1": "U5_A",
+    "2": "LED_PWR_N",
+    "3": "U5_E",
+    "4": "OPTO_PWR_LED"
+   },
+   "mpn": "EL817S1(C)(TU)-F (or PC817 SMD gull-wing)"
+  },
+  {
+   "ref": "R8",
+   "lib_id": "Device:R",
+   "value": "110",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "0dc39f45-9e0c-49d4-84cf-f2847ddbf7a5",
+   "pins": {
+    "1": "LED_PWR_P",
+    "2": "U5_A"
+   }
+  },
+  {
+   "ref": "R12",
+   "lib_id": "Device:R",
+   "value": "1.5k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "uuid": "e8007a16-ed24-428e-9971-e623715231ad",
+   "pins": {
+    "1": "U5_E",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "J3",
+   "lib_id": "Connector_Generic:Conn_01x08",
+   "value": "ATX_IN",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left",
+   "uuid": "1118c557-553e-4f1e-9664-97594a9ac3a3",
+   "pins": {
+    "1": "BTN_RST_1",
+    "2": "BTN_RST_2",
+    "3": "BTN_PWR_1",
+    "4": "BTN_PWR_2",
+    "5": "LED_HDD_P",
+    "6": "LED_HDD_N",
+    "7": "LED_PWR_P",
+    "8": "LED_PWR_N"
+   },
+   "note": "from motherboard front-panel header"
+  },
+  {
+   "ref": "J4",
+   "lib_id": "Connector_Generic:Conn_01x08",
+   "value": "ATX_OUT",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left",
+   "uuid": "0eda574c-3329-4549-8b81-2e9acfe14dc8",
+   "pins": {
+    "1": "BTN_RST_1",
+    "2": "BTN_RST_2",
+    "3": "BTN_PWR_1",
+    "4": "BTN_PWR_2",
+    "5": "LED_HDD_P",
+    "6": "LED_HDD_N",
+    "7": "LED_PWR_P",
+    "8": "LED_PWR_N"
+   },
+   "note": "to case buttons/LEDs (pass-through, parallel to J3)"
+  },
+  {
+   "ref": "J5",
+   "lib_id": "Connector_Generic:Conn_02x04_Odd_Even",
+   "value": "MCU_LINK",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical_SMD",
+   "uuid": "579bd7e1-242e-44f1-b070-fa8241a6fca2",
+   "pins": {
+    "1": "O_RST_BTN",
+    "2": "OPTO_RST_BTN",
+    "3": "O_PWR_BTN",
+    "4": "OPTO_PWR_BTN",
+    "5": "I_HDD_LED",
+    "6": "OPTO_HDD_LED",
+    "7": "I_PWR_LED",
+    "8": "OPTO_PWR_LED"
+   },
+   "note": "MCU_LINK: odd pins = MCU side, even pins = opto side (external MCU here, GND on J2 pin 6). Rows: 1-2 RST, 3-4 PWR, 5-6 HDD, 7-8 PLED"
+  },
+  {
+   "ref": "H1",
+   "lib_id": "Mechanical:MountingHole",
+   "value": "MountingHole_M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "uuid": "8e1cac08-4c1a-42d0-9f82-ae39562bace2",
+   "pins": {}
+  },
+  {
+   "ref": "H2",
+   "lib_id": "Mechanical:MountingHole",
+   "value": "MountingHole_M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "uuid": "1b05e76d-22ab-4b62-acf4-d95934c5df0c",
+   "pins": {}
+  },
+  {
+   "ref": "H3",
+   "lib_id": "Mechanical:MountingHole",
+   "value": "MountingHole_M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "uuid": "68b64b35-2b0a-4508-9ab7-0b87147f6d46",
+   "pins": {}
+  },
+  {
+   "ref": "H4",
+   "lib_id": "Mechanical:MountingHole",
+   "value": "MountingHole_M3",
+   "footprint": "MountingHole:MountingHole_3.2mm_M3",
+   "uuid": "db83824f-a148-4920-872f-d79f4b5d12ed",
+   "pins": {}
+  },
+  {
+   "ref": "J6",
+   "lib_id": "Connector_Generic:Conn_01x02",
+   "value": "PWR",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left",
+   "uuid": "487a202d-1bed-4c57-8985-3db393976ea0",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "note": "Power header: +5V rail (after the D1/D2 diodes) and GND, e.g. GND reference / 5 V supply for an external MCU on J5"
+  }
+ ],
+ "nets": {
+  "+5V": [
+   "U1.2",
+   "U1.14",
+   "U1.24",
+   "U1.34",
+   "U1.44",
+   "R1.2",
+   "D1.1",
+   "D2.1",
+   "C4.1",
+   "C5.1",
+   "C6.1",
+   "C7.1",
+   "C8.1",
+   "J2.2",
+   "J6.1"
+  ],
+  "USB_DM_MCU": [
+   "U1.3",
+   "R17.2"
+  ],
+  "USB_DP_MCU": [
+   "U1.4",
+   "R16.2"
+  ],
+  "GND": [
+   "U1.5",
+   "U1.15",
+   "U1.23",
+   "U1.35",
+   "U1.43",
+   "Y1.2",
+   "Y1.4",
+   "C1.2",
+   "C2.2",
+   "C3.2",
+   "SW1.2",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "C7.2",
+   "C8.2",
+   "C9.2",
+   "C10.2",
+   "R13.2",
+   "J7.A1",
+   "J7.B1",
+   "J7.A12",
+   "J7.B12",
+   "J7.SH",
+   "R14.2",
+   "R15.2",
+   "J2.6",
+   "J1.1",
+   "R4.2",
+   "U2.2",
+   "U3.2",
+   "R11.2",
+   "R12.2",
+   "J6.2"
+  ],
+  "UCAP": [
+   "U1.6",
+   "C9.1"
+  ],
+  "VBUS": [
+   "U1.7",
+   "D2.2",
+   "J7.A4",
+   "J7.B4",
+   "J7.A9",
+   "J7.B9"
+  ],
+  "ISP_SCK": [
+   "U1.9",
+   "J2.3"
+  ],
+  "ISP_MOSI": [
+   "U1.10",
+   "J2.4"
+  ],
+  "ISP_MISO": [
+   "U1.11",
+   "J2.1"
+  ],
+  "RESET": [
+   "U1.13",
+   "R1.1",
+   "C3.1",
+   "SW1.1",
+   "J2.5"
+  ],
+  "XTAL2": [
+   "U1.16",
+   "Y1.3",
+   "C2.1"
+  ],
+  "XTAL1": [
+   "U1.17",
+   "Y1.1",
+   "C1.1"
+  ],
+  "EXT_TX": [
+   "U1.20",
+   "J1.3"
+  ],
+  "INT_TX": [
+   "U1.21",
+   "R2.1"
+  ],
+  "I_PWR_LED": [
+   "U1.28",
+   "J5.7"
+  ],
+  "I_HDD_LED": [
+   "U1.29",
+   "J5.5"
+  ],
+  "O_PWR_BTN": [
+   "U1.30",
+   "J5.3"
+  ],
+  "O_RST_BTN": [
+   "U1.31",
+   "J5.1"
+  ],
+  "HWB": [
+   "U1.33",
+   "R13.1"
+  ],
+  "AREF": [
+   "U1.42",
+   "C10.1"
+  ],
+  "VKVM": [
+   "D1.2",
+   "J1.6"
+  ],
+  "CC1": [
+   "J7.A5",
+   "R14.1"
+  ],
+  "CC2": [
+   "J7.B5",
+   "R15.1"
+  ],
+  "USB_DP": [
+   "J7.A6",
+   "J7.B6",
+   "R16.1"
+  ],
+  "USB_DM": [
+   "J7.A7",
+   "J7.B7",
+   "R17.1"
+  ],
+  "EXT_RX": [
+   "J1.2",
+   "R2.2",
+   "R3.1"
+  ],
+  "DIV_MID": [
+   "R3.2",
+   "R4.1"
+  ],
+  "U2_A": [
+   "U2.1",
+   "R5.2"
+  ],
+  "U2_E": [
+   "U2.3",
+   "R9.1"
+  ],
+  "BTN_PWR_1": [
+   "U2.4",
+   "J3.3",
+   "J4.3"
+  ],
+  "OPTO_PWR_BTN": [
+   "R5.1",
+   "J5.4"
+  ],
+  "BTN_PWR_2": [
+   "R9.2",
+   "J3.4",
+   "J4.4"
+  ],
+  "U3_A": [
+   "U3.1",
+   "R6.2"
+  ],
+  "U3_E": [
+   "U3.3",
+   "R10.1"
+  ],
+  "BTN_RST_1": [
+   "U3.4",
+   "J3.1",
+   "J4.1"
+  ],
+  "OPTO_RST_BTN": [
+   "R6.1",
+   "J5.2"
+  ],
+  "BTN_RST_2": [
+   "R10.2",
+   "J3.2",
+   "J4.2"
+  ],
+  "U4_A": [
+   "U4.1",
+   "R7.2"
+  ],
+  "LED_HDD_N": [
+   "U4.2",
+   "J3.6",
+   "J4.6"
+  ],
+  "U4_E": [
+   "U4.3",
+   "R11.1"
+  ],
+  "OPTO_HDD_LED": [
+   "U4.4",
+   "J5.6"
+  ],
+  "LED_HDD_P": [
+   "R7.1",
+   "J3.5",
+   "J4.5"
+  ],
+  "U5_A": [
+   "U5.1",
+   "R8.2"
+  ],
+  "LED_PWR_N": [
+   "U5.2",
+   "J3.8",
+   "J4.8"
+  ],
+  "U5_E": [
+   "U5.3",
+   "R12.1"
+  ],
+  "OPTO_PWR_LED": [
+   "U5.4",
+   "J5.8"
+  ],
+  "LED_PWR_P": [
+   "R8.1",
+   "J3.7",
+   "J4.7"
+  ]
+ },
+ "notes": "All components SMD; J1 RJ12 is THT (no SMD 6P6C footprint in KiCad lib). USB-C shell has THT stakes."
+}
