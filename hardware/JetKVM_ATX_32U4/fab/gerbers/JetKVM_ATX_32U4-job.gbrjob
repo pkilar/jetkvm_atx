@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9"
     },
-    "CreationDate": "2026-12-16T19:57:39-05:00"
+    "CreationDate": "2026-12-16T20:52:35-05:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,7 +14,7 @@
       "Revision": "rev?"
     },
     "Size": {
-      "X": 61.7,
+      "X": 57.1,
       "Y": 39.1
     },
     "LayerNumber": 2,

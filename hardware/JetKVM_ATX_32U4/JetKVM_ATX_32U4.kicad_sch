@@ -7,7 +7,7 @@
 	(title_block
 		(title "JetKVM ATX Extension - ATmega32U4")
 		(date "2026-12-15")
-		(rev "2.2")
+		(rev "2.3")
 		(comment 1 "Based on JetKVM_ATX by DrCyb3r (original ATmega328P circuit)")
 		(comment 2 "All parts SMD except J1 (RJ12)")
 	)
@@ -9333,7 +9333,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical_SMD"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 			(at 208.28 199.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14347,7 +14347,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical_SMD"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical"
 			(at 303.53 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)

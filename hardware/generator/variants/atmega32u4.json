@@ -2,7 +2,7 @@
  "variant": "atmega32u4",
  "mcu": "ATmega32U4",
  "mcu_short": "32U4",
- "rev": "2.2",
+ "rev": "2.3",
  "project": "JetKVM_ATX_32U4",
  "kicad_version": "10.0.9",
  "power_nets": [
@@ -333,7 +333,7 @@
    "ref": "J2",
    "lib_id": "Connector:AVR-ISP-6",
    "value": "AVR-ISP",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical_SMD",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
    "uuid": "93002d49-d50f-41fa-8314-e19dd3bc1b5c",
    "pins": {
     "1": "ISP_MISO",
@@ -560,7 +560,7 @@
    "ref": "J5",
    "lib_id": "Connector_Generic:Conn_02x04_Odd_Even",
    "value": "MCU_LINK",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical_SMD",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
    "uuid": "579bd7e1-242e-44f1-b070-fa8241a6fca2",
    "pins": {
     "1": "O_RST_BTN",

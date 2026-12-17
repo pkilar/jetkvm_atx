@@ -80,15 +80,15 @@ OX, OY = 100.0, 60.0       # board top-left corner in KiCad page coordinates
 CORNER = 1.5
 LAYOUTS = {
     # J1 faces the top edge, U1 below it (UART pins face J1, opto GPIOs and ISP face the column)
-    'atmega328p': dict(W=55.6, H=37.0, col=(15.1, 25.18, 33.09), back_y=21.0, refs={'J5': (24.9, 9.7)}, silk=[], place={
-        'U1': (14.3, 24.2, 0), 'J1': (18.44, 17.0, 180),
-        'Y1': (5.6, 26.9, 270), 'C1': (1.9, 25.0, 90), 'C2': (9.0, 31.1, 0),
+    'atmega328p': dict(W=49.8, H=35.5, col_x=23.0, col=dict(j6=1.95, j5=5.95, j2=17.3, sw=29.4), refs={'J5': (29.95, 11.0, 90), 'D1': (4.0, 10.45)}, silk=[], place={
+        'U1': (14.3, 24.2, 0), 'J1': (17.44, 17.0, 180),
+        'Y1': (5.6, 26.3, 270), 'C1': (1.9, 25.0, 90), 'C2': (9.0, 31.1, 0),
         'C5': (7.5, 22.1, 90), 'C6': (5.0, 22.1, 90), 'C8': (21.5, 24.8, 90), 'C7': (20.3, 31.3, 0),
-        'D1': (4.0, 8.5, 0), 'C4': (4.0, 11.1, 0), 'R4': (4.0, 13.5, 0), 'R3': (4.0, 15.9, 0), 'R2': (4.0, 18.3, 0),
-        'R1': (14.5, 31.5, 0), 'C3': (14.5, 34.1, 0), 'J6': (30.05, 2.3, 0),
+        'D1': (4.0, 8.5, 0), 'C4': (4.0, 12.1, 0), 'R4': (4.0, 14.5, 0), 'R3': (4.0, 16.9, 0), 'R2': (4.0, 19.2, 0),
+        'R1': (14.5, 31.5, 0), 'C3': (14.5, 34.1, 0),
     }),
     # USB-C on the left edge, J1 faces the bottom edge below U1
-    'atmega32u4': dict(W=61.6, H=39.0, col=(7.5, 17.58, 25.49), back_y=2.5, refs={}, silk=[('USB', 1.0, 19.8, 0.8, 0, 'left')], place={
+    'atmega32u4': dict(W=57.0, H=39.0, col_x=30.2, col=dict(j5=3.8, j2=15.1, sw=27.2, j6=34.2), refs={'J6': (33.65, 37.5), 'J2': (29.85, 17.6), 'SW1': (33.65, 22.75)}, silk=[('USB', 1.0, 19.8, 0.8, 0, 'left')], place={
         # U1 sits 1 mm below the top edge so one track fits above it; the crystal band and
         # everything below it are 2 mm lower than on a 37 mm board, J1 hangs over the bottom edge
         'U1': (18.9, 8.1, 0), 'J7': (4.2, 13.45, 270), 'J1': (16.0, 22.0, 0),
@@ -98,18 +98,22 @@ LAYOUTS = {
         'R4': (27.6, 20.6, 90), 'D1': (28.3, 25.0, 90), 'C4': (28.3, 30.0, 90),
         'D2': (5.5, 22.5, 0), 'R14': (5.5, 25.3, 0), 'R15': (5.5, 27.8, 0),
         'C10': (9.9, 25.3, 90), 'C5': (9.9, 29.1, 90), 'C6': (5.5, 30.6, 0),
-        'R1': (28.27, 33.0, 0), 'C3': (28.27, 35.4, 0), 'J6': (36.05, 31.2, 0),
+        'R1': (28.27, 33.0, 0), 'C3': (28.27, 35.4, 0),
     }),
 }
 LAYOUT = LAYOUTS[VARIANT]
 W, H = LAYOUT['W'], LAYOUT['H']
 OPTO_X = W - 13.3              # the corner holes must clear the top/bottom optos
-COL_X = OPTO_X - 12.25         # J5 / J2 / SW1 column centre
-J3_X, J3_Y = W - 2.0, 9.0      # 1x8 THT header, pin 1 at the top, between H2 and H4
+# J5 / J2 / SW1 / J6 column: THT headers (pin 1 = top-left) and SW1 turned 90 degrees,
+# which at 6.9 mm is the widest part. col_x is the column's left courtyard edge.
+COL_X = LAYOUT['col_x'] + 3.45  # column centre
+HDR_X = COL_X - 1.27           # x of the headers' odd-pin (pin 1) column
+COL = LAYOUT['col']
+J3_X, J3_Y = W - 2.0, 8.85     # 1x8 THT header, pin 1 at the top, between H2 and H4
 ROWS = {'U3': 4.0, 'U2': 12.5, 'U4': 21.0, 'U5': 29.5}
-j5y, j2y, swy = LAYOUT['col']
 PLACE = {
-    'J5': (COL_X, j5y, 0), 'J2': (COL_X, j2y, 0), 'SW1': (COL_X, swy, 0),
+    'J5': (HDR_X, COL['j5'], 0), 'J2': (HDR_X, COL['j2'], 0), 'SW1': (COL_X, COL['sw'], 90),
+    'J6': (HDR_X, COL['j6'], 90),   # 1x2 on its side: pin 2 right of pin 1
     'J3': (J3_X, J3_Y, 0),
     'H1': (3.5, 3.5, 0), 'H2': (W - 3.5, 3.5, 0), 'H3': (3.5, H - 3.5, 0), 'H4': (W - 3.5, H - 3.5, 0),
 }
@@ -132,11 +136,10 @@ SILK = [  # (text, x, y, size, angle, justify) board-relative
 # J3 pin names left of its pads (ATX front-panel pinout)
 for i, s in enumerate(('RST', 'RST', 'PWR', 'PWR', 'HDD+', 'HDD-', 'PLD+', 'PLD-')):
     SILK.append((s, J3_X - 1.65, J3_Y + 2.54 * i, 0.8, 0, 'right'))
-# J5 row names left of the MCU-side pads, J6 pin names beside its pads
-for i, s in enumerate(('RST', 'PWR', 'HDD', 'PLED')):
-    SILK.append((s, COL_X - 4.4, j5y - 3.81 + 2.54 * i, 0.8, 0, 'right'))
-_j6x, _j6y, _ = PLACE['J6']
-SILK += [('+5V', _j6x + 1.4, _j6y, 0.8, 0, 'left'), ('GND', _j6x + 1.4, _j6y + 2.54, 0.8, 0, 'left')]
+# J5 row names left of the MCU-side pads, J6 pin names below its pads
+for i, s in enumerate(('RST', 'PWR', 'HDD', 'PLD')):
+    SILK.append((s, HDR_X - 1.45, COL['j5'] + 2.54 * i, 0.8, 0, 'right'))   # clear of the header outline
+SILK += [('5V', HDR_X, COL['j6'] + 2.0, 0.8, 0, 'center'), ('GND', HDR_X + 2.54, COL['j6'] + 2.0, 0.8, 0, 'center')]
 
 
 def mm(v):
@@ -218,8 +221,8 @@ def place_ref(fp, ref, x, y):
     elif ref in ('U1', 'U2', 'U3', 'U4', 'U5'):
         pos = (x, y)          # inside the package outline, clear of the resistor labels
     if pos:
-        t.SetPosition(pt(*pos))
-        t.SetTextAngleDegrees(0)
+        t.SetPosition(pt(pos[0], pos[1]))
+        t.SetTextAngleDegrees(pos[2] if len(pos) > 2 else 0)
         return True
     return False
 
@@ -381,16 +384,17 @@ def build():
     hidden = auto_refs(board, todo)
     if hidden:
         print('references hidden (no free silkscreen spot):', ' '.join(sorted(hidden)))
-    by = LAYOUT['back_y']
+    # back legend: turned 90 degrees behind the optocoupler block, the one strip with no
+    # through-hole pins on either board
     for i, (s, size) in enumerate([
-            ('JetKVM ATX Extension - %s - rev %s' % (MCU, REV), 1.2),
-            ('J5 jumpers on (1-2 3-4 5-6 7-8): onboard MCU drives optos', 0.8),
-            ('J5 jumpers off: external MCU on J5 pins 2/4/6/8 (3.3 V OK)', 0.8),
+            ('JetKVM ATX - %s - rev %s' % (MCU, REV), 1.0),
+            ('J5 jumpers on: onboard MCU drives optos', 0.8),
+            ('J5 off: external MCU on J5 2/4/6/8 (3.3 V)', 0.8),
             ('external MCU GND = J2 pin 6 or J6 pin 2', 0.8),
-            ('J5 rows: 1-2 RST  3-4 PWR  5-6 HDD LED  7-8 PWR LED', 0.8),
-            ('J3 = motherboard front-panel header', 0.8),
-            ('J3: 1,2 RST  3,4 PWR  5 HDD+ 6 HDD-  7 PLED+ 8 PLED-', 0.8)]):
-        add_text(board, s, W / 2, by + (0 if i == 0 else 0.6 + 1.5 * i), size, 0, 'center', pcbnew.B_SilkS)
+            ('J5: 1-2 RST  3-4 PWR  5-6 HDD  7-8 PLED', 0.8),
+            ('J3: 1,2 RST  3,4 PWR  5 HDD+  6 HDD-', 0.8),
+            ('7 PLED+  8 PLED-  (motherboard header)', 0.8)]):
+        add_text(board, s, OPTO_X + 4.4 - 1.4 * i - (0.15 if i else 0), H / 2, size, 90, 'center', pcbnew.B_SilkS)
     pcbnew.SaveBoard(PCB, board)
     write_project()
     sanity(pcbnew.LoadBoard(PCB))

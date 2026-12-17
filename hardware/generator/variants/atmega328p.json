@@ -2,7 +2,7 @@
  "variant": "atmega328p",
  "mcu": "ATmega328P",
  "mcu_short": "328P",
- "rev": "2.2",
+ "rev": "2.3",
  "project": "JetKVM_ATX_328P",
  "kicad_version": "10.0.9",
  "power_nets": [
@@ -151,7 +151,7 @@
    "ref": "J2",
    "lib_id": "Connector:AVR-ISP-6",
    "value": "AVR-ISP",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical_SMD",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
    "uuid": "611e977e-b94e-4417-bc86-1c893c4051dc",
    "pins": {
     "1": "ISP_MISO",
@@ -378,7 +378,7 @@
    "ref": "J5",
    "lib_id": "Connector_Generic:Conn_02x04_Odd_Even",
    "value": "MCU_LINK",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical_SMD",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
    "uuid": "cf2b07bf-50c4-4d99-a51c-5071556a96f8",
    "pins": {
     "1": "O_RST_BTN",
