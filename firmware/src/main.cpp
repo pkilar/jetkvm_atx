@@ -6,7 +6,7 @@
     atmega32u4  JetKVM_ATX_32U4   JetKVM UART = Serial1 (PD2 RXD1 / PD3 TXD1);
                                   Serial is the USB port on this chip.
 
-  Optocoupler GPIOs (rev 2.1 boards; Arduino pin numbers differ per chip):
+  Optocoupler GPIOs (boards rev 2.1 and later; Arduino pin numbers differ per chip):
                328P (MiniCore)   32U4 (Leonardo)    J5 pin (MCU side)
     O_RST_BTN  D17 = PC3 (A3)    D5  = PC6          1
     O_PWR_BTN  D16 = PC2 (A2)    D10 = PB6          3
