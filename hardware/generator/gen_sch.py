@@ -364,7 +364,7 @@ MCU_BLOCKS = {
 BLOCKS = MCU_BLOCKS[VARIANT] + [
     ('JetKVM link (RJ12) + 5V->3.3V divider', 283, 30, 122, ['J1', 'R2', 'R3', 'R4']),
     ('Optocouplers (PC817, SMD)', 283, 85, 124, ['R5', 'U2', 'R9', '|', 'R6', 'U3', 'R10', '|', 'R7', 'U4', 'R11', '|', 'R8', 'U5', 'R12']),
-    ('Front-panel headers (pass-through)', 20, 160, 120, ['J3', 'J4', '|', 'H1', 'H2', 'H3', 'H4']),
+    ('Front-panel header', 20, 160, 120, ['J3', '|', 'H1', 'H2', 'H3', 'H4']),
     ('MCU link / external-MCU header, power header', 283, 180, 122, ['J5', 'J6']),
 ]
 HGAP, VGAP = 3.81, 6.35

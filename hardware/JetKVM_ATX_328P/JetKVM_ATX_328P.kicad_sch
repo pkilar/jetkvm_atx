@@ -7,7 +7,7 @@
 	(title_block
 		(title "JetKVM ATX Extension - ATmega328P")
 		(date "2026-12-15")
-		(rev "2.1")
+		(rev "2.2")
 		(comment 1 "Based on JetKVM_ATX by DrCyb3r (original ATmega328P circuit)")
 		(comment 2 "All parts SMD except J1 (RJ12)")
 	)
@@ -10645,7 +10645,7 @@
 			)
 		)
 	)
-	(text "Front-panel headers (pass-through)"
+	(text "Front-panel header"
 		(exclude_from_sim no)
 		(at 20 156 0)
 		(effects
@@ -10655,7 +10655,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "934390e7-855d-558b-a94e-3ad6a0a2f6ac")
+		(uuid "0187cbe5-9662-5c0b-a925-559704b2653f")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x08")
@@ -10678,7 +10678,7 @@
 				)
 			)
 		)
-		(property "Value" "ATX_IN"
+		(property "Value" "ATX_FP"
 			(at 39.37 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10688,7 +10688,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 39.37 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10921,271 +10921,6 @@
 			(justify right bottom)
 		)
 		(uuid "25bca88d-9588-5822-8919-75bcfa4811a6")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x08")
-		(at 67.31 171.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8b44a1e2-c6df-4fae-9b87-6a44bc673c3b")
-		(property "Reference" "J4"
-			(at 67.31 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ATX_OUT"
-			(at 67.31 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left"
-			(at 67.31 171.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 67.31 171.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 67.31 171.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3186577a-98e2-5e20-8a5c-b4fee1a7eaa2")
-		)
-		(pin "2"
-			(uuid "1ed0df45-f3c3-5611-8c22-2892d3756242")
-		)
-		(pin "3"
-			(uuid "287e940d-2631-50de-8e79-2c76e41117b9")
-		)
-		(pin "4"
-			(uuid "679cb737-f73a-5609-8d05-c3b01283fb82")
-		)
-		(pin "5"
-			(uuid "147223fd-0118-5129-a49e-6b0cf60e66ad")
-		)
-		(pin "6"
-			(uuid "989ea6f6-f81f-5554-9b00-e1b55c4ef647")
-		)
-		(pin "7"
-			(uuid "8125cc89-3c7f-55fd-8b78-694aa145098b")
-		)
-		(pin "8"
-			(uuid "99c5097c-0e81-546c-aa3f-7ae6a5954fde")
-		)
-		(instances
-			(project "JetKVM_ATX_328P"
-				(path "/3c300b32-f7cf-5858-b1d5-e7782d6238ce"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 62.23 163.83)
-			(xy 59.69 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cc0d6ca-d0c3-5b4a-8a06-d84ec504e873")
-	)
-	(label "BTN_RST_1"
-		(at 59.69 163.83 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0af63b95-631d-5e66-911e-697651784c02")
-	)
-	(wire
-		(pts
-			(xy 62.23 166.37)
-			(xy 59.69 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "952a1228-b575-523d-a855-07ff097423b4")
-	)
-	(label "BTN_RST_2"
-		(at 59.69 166.37 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "05328620-4c73-526e-aeb5-1cc8c15dc183")
-	)
-	(wire
-		(pts
-			(xy 62.23 168.91)
-			(xy 59.69 168.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a3ea5b7-65d8-5cd4-a0e6-b40e2e87a34b")
-	)
-	(label "BTN_PWR_1"
-		(at 59.69 168.91 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "55008a7a-0c1a-5e1c-9822-09b625b1e238")
-	)
-	(wire
-		(pts
-			(xy 62.23 171.45)
-			(xy 59.69 171.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad0387a8-3d15-54a3-aed7-e15288c16c2c")
-	)
-	(label "BTN_PWR_2"
-		(at 59.69 171.45 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c04e66f8-5577-5d3d-b45a-769ed207459a")
-	)
-	(wire
-		(pts
-			(xy 62.23 173.99)
-			(xy 59.69 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a91d555d-57b0-5e8d-97b8-2a1b8556f8da")
-	)
-	(label "LED_HDD_P"
-		(at 59.69 173.99 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e72d5140-d6b1-5cdc-8fa7-8cd80588311c")
-	)
-	(wire
-		(pts
-			(xy 62.23 176.53)
-			(xy 59.69 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4449662-09ad-5ad9-94e1-e4e7c13987ef")
-	)
-	(label "LED_HDD_N"
-		(at 59.69 176.53 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "86f08083-5d93-5776-b706-60bd04a8ad06")
-	)
-	(wire
-		(pts
-			(xy 62.23 179.07)
-			(xy 59.69 179.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "357be602-40d3-54e1-a109-4907b9e677f3")
-	)
-	(label "LED_PWR_P"
-		(at 59.69 179.07 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8ace017d-d46d-56ef-a1b7-790886a3f817")
-	)
-	(wire
-		(pts
-			(xy 62.23 181.61)
-			(xy 59.69 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b9c4abb2-5e76-561f-8524-081df235a502")
-	)
-	(label "LED_PWR_N"
-		(at 59.69 181.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8caee0bd-5962-5737-a168-87233c04a916")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
@@ -11787,7 +11522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 345.44 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)

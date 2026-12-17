@@ -72,22 +72,23 @@ def symbol_fields():
 
 # ---------------------------------------------------------------- layout
 # Board-relative mm, (0, 0) = top-left corner. The optocoupler block (U2-U5,
-# R5-R12) and the ATX headers J3/J4 have the same relative layout on both
-# boards and sit against the right edge; the column next to them holds J5
-# (MCU link / external MCU), J2 (ISP) directly below it, then SW1.
+# R5-R12) and the ATX front-panel header J3 have the same relative layout on
+# both boards and sit against the right edge (J3 between the two right-hand
+# mounting holes); the column next to them holds J5 (MCU link / external MCU),
+# J2 (ISP) directly below it, then SW1.
 OX, OY = 100.0, 60.0       # board top-left corner in KiCad page coordinates
 CORNER = 1.5
 LAYOUTS = {
     # J1 faces the top edge, U1 below it (UART pins face J1, opto GPIOs and ISP face the column)
-    'atmega328p': dict(W=66.0, H=37.0, col=(15.1, 25.18, 33.09), back_y=21.0, refs={'J5': (24.9, 9.7)}, silk=[], place={
+    'atmega328p': dict(W=55.6, H=37.0, col=(15.1, 25.18, 33.09), back_y=21.0, refs={'J5': (24.9, 9.7)}, silk=[], place={
         'U1': (14.3, 24.2, 0), 'J1': (18.44, 17.0, 180),
         'Y1': (5.6, 26.9, 270), 'C1': (1.9, 25.0, 90), 'C2': (9.0, 31.1, 0),
         'C5': (7.5, 22.1, 90), 'C6': (5.0, 22.1, 90), 'C8': (21.5, 24.8, 90), 'C7': (20.3, 31.3, 0),
         'D1': (4.0, 8.5, 0), 'C4': (4.0, 11.1, 0), 'R4': (4.0, 13.5, 0), 'R3': (4.0, 15.9, 0), 'R2': (4.0, 18.3, 0),
-        'R1': (14.5, 31.5, 0), 'C3': (14.5, 34.1, 0), 'J6': (30.0, 4.4, 0),
+        'R1': (14.5, 31.5, 0), 'C3': (14.5, 34.1, 0), 'J6': (30.05, 2.3, 0),
     }),
     # USB-C on the left edge, J1 faces the bottom edge below U1
-    'atmega32u4': dict(W=72.0, H=39.0, col=(7.5, 17.58, 25.49), back_y=2.5, refs={}, silk=[('USB', 1.0, 19.8, 0.8, 0, 'left')], place={
+    'atmega32u4': dict(W=61.6, H=39.0, col=(7.5, 17.58, 25.49), back_y=2.5, refs={}, silk=[('USB', 1.0, 19.8, 0.8, 0, 'left')], place={
         # U1 sits 1 mm below the top edge so one track fits above it; the crystal band and
         # everything below it are 2 mm lower than on a 37 mm board, J1 hangs over the bottom edge
         'U1': (18.9, 8.1, 0), 'J7': (4.2, 13.45, 270), 'J1': (16.0, 22.0, 0),
@@ -97,18 +98,19 @@ LAYOUTS = {
         'R4': (27.6, 20.6, 90), 'D1': (28.3, 25.0, 90), 'C4': (28.3, 30.0, 90),
         'D2': (5.5, 22.5, 0), 'R14': (5.5, 25.3, 0), 'R15': (5.5, 27.8, 0),
         'C10': (9.9, 25.3, 90), 'C5': (9.9, 29.1, 90), 'C6': (5.5, 30.6, 0),
-        'R1': (28.27, 33.0, 0), 'C3': (28.27, 35.4, 0), 'J6': (36.0, 35.0, 0),
+        'R1': (28.27, 33.0, 0), 'C3': (28.27, 35.4, 0), 'J6': (36.05, 31.2, 0),
     }),
 }
 LAYOUT = LAYOUTS[VARIANT]
 W, H = LAYOUT['W'], LAYOUT['H']
-COL_X = W - 36.0               # J5 / J2 / SW1 column centre
-OPTO_X = W - 23.75
+OPTO_X = W - 13.3              # the corner holes must clear the top/bottom optos
+COL_X = OPTO_X - 12.25         # J5 / J2 / SW1 column centre
+J3_X, J3_Y = W - 2.0, 9.0      # 1x8 THT header, pin 1 at the top, between H2 and H4
 ROWS = {'U3': 4.0, 'U2': 12.5, 'U4': 21.0, 'U5': 29.5}
 j5y, j2y, swy = LAYOUT['col']
 PLACE = {
     'J5': (COL_X, j5y, 0), 'J2': (COL_X, j2y, 0), 'SW1': (COL_X, swy, 0),
-    'J3': (W - 11.2, 19.0, 0), 'J4': (W - 4.0, 19.0, 0),
+    'J3': (J3_X, J3_Y, 0),
     'H1': (3.5, 3.5, 0), 'H2': (W - 3.5, 3.5, 0), 'H3': (3.5, H - 3.5, 0), 'H4': (W - 3.5, H - 3.5, 0),
 }
 PLACE.update(LAYOUT['place'])
@@ -125,14 +127,16 @@ for u, rin, rout in (('U4', 'R7', 'R11'), ('U5', 'R8', 'R12')):
     PLACE[rout] = (OPTO_X - 4.5, y + 4.0, 0)
 
 SILK = [  # (text, x, y, size, angle, justify) board-relative
-    ('J3 IN', W - 11.2, 7.4, 0.9, 0, 'center'),
-    ('J4 OUT', W - 4.0, 7.4, 0.9, 0, 'center'),
+    ('J3', J3_X, J3_Y - 2.3, 0.8, 0, 'center'),
 ]
+# J3 pin names left of its pads (ATX front-panel pinout)
+for i, s in enumerate(('RST', 'RST', 'PWR', 'PWR', 'HDD+', 'HDD-', 'PLD+', 'PLD-')):
+    SILK.append((s, J3_X - 1.65, J3_Y + 2.54 * i, 0.8, 0, 'right'))
 # J5 row names left of the MCU-side pads, J6 pin names beside its pads
 for i, s in enumerate(('RST', 'PWR', 'HDD', 'PLED')):
     SILK.append((s, COL_X - 4.4, j5y - 3.81 + 2.54 * i, 0.8, 0, 'right'))
 _j6x, _j6y, _ = PLACE['J6']
-SILK += [('+5V', _j6x - 3.25, _j6y - 1.27, 0.8, 0, 'right'), ('GND', _j6x + 3.25, _j6y + 1.27, 0.8, 0, 'left')]
+SILK += [('+5V', _j6x + 1.4, _j6y, 0.8, 0, 'left'), ('GND', _j6x + 1.4, _j6y + 2.54, 0.8, 0, 'left')]
 
 
 def mm(v):
@@ -202,7 +206,7 @@ def resync_fields():
 def place_ref(fp, ref, x, y):
     """Fixed reference spots. Returns False for references left to auto_refs()."""
     t = fp.Reference()
-    if ref in ('H1', 'H2', 'H3', 'H4', 'J3', 'J4'):
+    if ref in ('H1', 'H2', 'H3', 'H4', 'J3'):
         t.SetVisible(False)
         return True
     pos = None
@@ -364,8 +368,9 @@ def build():
             net = c['pins'].get(pad.GetNumber())  # spec name -> nets[] keyed by spec name
             if net and net != 'NC':
                 pad.SetNet(nets[net])
-                if c['ref'] == 'J7' and net == 'GND' and pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
-                    # 0.3 mm USB-C GND pads only get one thermal spoke: connect them solid
+                if c['ref'] in ('J7', 'U1') and net == 'GND' and pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                    # fine-pitch GND pads (USB-C 0.3 mm, TQFP 0.5 mm wide) often get only one
+                    # thermal spoke between their neighbours: connect them solid
                     pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
             elif (c['ref'], pad.GetNumber()) in ncnames:
                 pad.SetNet(nets[ncnames[(c['ref'], pad.GetNumber())]])
@@ -383,8 +388,8 @@ def build():
             ('J5 jumpers off: external MCU on J5 pins 2/4/6/8 (3.3 V OK)', 0.8),
             ('external MCU GND = J2 pin 6 or J6 pin 2', 0.8),
             ('J5 rows: 1-2 RST  3-4 PWR  5-6 HDD LED  7-8 PWR LED', 0.8),
-            ('J3 IN = motherboard   J4 OUT = case', 0.8),
-            ('J3/J4: 1,2 RST  3,4 PWR  5 HDD+ 6 HDD-  7 PLED+ 8 PLED-', 0.8)]):
+            ('J3 = motherboard front-panel header', 0.8),
+            ('J3: 1,2 RST  3,4 PWR  5 HDD+ 6 HDD-  7 PLED+ 8 PLED-', 0.8)]):
         add_text(board, s, W / 2, by + (0 if i == 0 else 0.6 + 1.5 * i), size, 0, 'center', pcbnew.B_SilkS)
     pcbnew.SaveBoard(PCB, board)
     write_project()
@@ -430,14 +435,89 @@ def import_ses(path):
 
 
 # ------------------------------------------------------------------ pours
+def stitch_islands(board, gnd, zones, via_dia=0.6, via_drill=0.3):
+    """Give every GND pour island that is cut off from the main pour of its layer
+    one via into the other layer's main pour. Without it, a pad whose thermal
+    spokes only reach such an island fails DRC (starved thermal), and the
+    island is dead copper. Returns the number of vias added."""
+    holes = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.HasHole():
+                d = p.GetDrillSize()
+                holes.append((p.GetPosition(), max(pcbnew.ToMM(d.x), pcbnew.ToMM(d.y)) / 2))
+    gnd_vias = []
+    for t in board.GetTracks():
+        if t.GetClass() == 'PCB_VIA':
+            holes.append((t.GetPosition(), pcbnew.ToMM(t.GetDrillValue()) / 2))
+            if t.GetNetCode() == gnd.GetNetCode():
+                gnd_vias.append(t.GetPosition())
+    pads = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            bb = p.GetBoundingBox()
+            pads.append((pcbnew.ToMM(bb.GetLeft()) - 0.3, pcbnew.ToMM(bb.GetTop()) - 0.3,
+                         pcbnew.ToMM(bb.GetRight()) + 0.3, pcbnew.ToMM(bb.GetBottom()) + 0.3))
+    ring = [(0.0, 0.0)] + [(math.cos(a) * (via_dia / 2 + 0.05), math.sin(a) * (via_dia / 2 + 0.05))
+                           for a in [k * math.pi / 6 for k in range(12)]]
+
+    def main_index(polys):
+        areas = [polys.Outline(i).Area() for i in range(polys.OutlineCount())]
+        return areas.index(max(areas))
+
+    added = 0
+    for layer, other in ((pcbnew.F_Cu, pcbnew.B_Cu), (pcbnew.B_Cu, pcbnew.F_Cu)):
+        polys = zones[layer].GetFilledPolysList(layer)
+        opolys = zones[other].GetFilledPolysList(other)
+        if polys.OutlineCount() < 2 or not opolys.OutlineCount():
+            continue
+        main, omain = main_index(polys), main_index(opolys)
+        for i in range(polys.OutlineCount()):
+            if i == main or any(polys.Contains(v, i) for v in gnd_vias):
+                continue            # main pour, or already joined to the other layer by a GND via
+            bb = polys.Outline(i).BBox()
+            x0, x1 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())
+            y0, y1 = pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            cands = [(x0 + 0.1 * a, y0 + 0.1 * b) for a in range(int((x1 - x0) / 0.1) + 1)
+                     for b in range(int((y1 - y0) / 0.1) + 1)]
+            cands.sort(key=lambda c: (c[0] - cx) ** 2 + (c[1] - cy) ** 2)
+            for x, y in cands:
+                if any(l <= x <= r and t <= y <= b for l, t, r, b in pads):
+                    continue
+                if any(math.hypot(x - pcbnew.ToMM(h.x), y - pcbnew.ToMM(h.y)) < via_drill / 2 + 0.5 + r + 0.02
+                       for h, r in holes):
+                    continue
+                pts = [pcbnew.VECTOR2I(mm(x + dx), mm(y + dy)) for dx, dy in ring]
+                if not all(polys.Contains(q, i) for q in pts) or not all(opolys.Contains(q, omain) for q in pts):
+                    continue
+                v = pcbnew.PCB_VIA(board)
+                v.SetViaType(pcbnew.VIATYPE_THROUGH)
+                v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+                try:
+                    v.SetWidth(mm(via_dia))
+                except TypeError:
+                    v.SetWidth(pcbnew.F_Cu, mm(via_dia))
+                v.SetDrill(mm(via_drill))
+                v.SetNet(gnd)
+                board.Add(v)
+                holes.append((v.GetPosition(), via_drill / 2))
+                gnd_vias.append(v.GetPosition())
+                added += 1
+                break
+    return added
+
+
 def finish():
     board = pcbnew.LoadBoard(PCB)
     for z in list(board.Zones()):
-        board.Remove(z)
+        board.Delete(z)             # Delete, not Remove: Remove leaves the zone owned by Python and corrupts the board
     gnd = board.FindNet(kname('GND'))
     inset = 0.3
+    zones = {}                      # keep the Python objects: board.Zones() can return untyped ones here
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
+        zones[layer] = z
         z.SetLayer(layer)
         z.SetNet(gnd)
         z.SetIsRuleArea(False)
@@ -450,7 +530,16 @@ def finish():
         for x, y in ((inset, inset), (W - inset, inset), (W - inset, H - inset), (inset, H - inset)):
             z.AppendCorner(pt(x, y), -1)
         board.Add(z)
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    filler = pcbnew.ZONE_FILLER(board)
+    filler.Fill(board.Zones())
+    stitched = 0
+    for _ in range(3):              # a new via can reshape the fill: repeat until stable
+        n = stitch_islands(board, gnd, zones)
+        if not n:
+            break
+        stitched += n
+        filler.Fill(board.Zones())
+    print('GND island stitching vias:', stitched)
     pcbnew.SaveBoard(PCB, board)
     write_project()
     print('zones', board.Zones().size() if hasattr(board.Zones(), 'size') else len(board.Zones()))

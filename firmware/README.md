@@ -8,7 +8,7 @@ One source file, `src/main.cpp`, builds for both boards in [hardware/](../hardwa
 | `atmega32u4` | `hardware/JetKVM_ATX_32U4` | `Serial1` (PD2/PD3) | USB-C (Caterina bootloader) |
 | `atmega32u4_isp` | same | same | J2 ISP header: bootloader, fuses, or flashing without a bootloader |
 
-The optocoupler GPIOs differ per chip (rev 2.1 boards). `src/main.cpp` picks them by MCU:
+The optocoupler GPIOs differ per chip (boards rev 2.1 and later). `src/main.cpp` picks them by MCU:
 
 | Signal | J5 pin | ATmega328P | ATmega32U4 (Leonardo numbering) |
 |---|---|---|---|

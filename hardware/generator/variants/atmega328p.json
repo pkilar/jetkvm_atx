@@ -2,7 +2,7 @@
  "variant": "atmega328p",
  "mcu": "ATmega328P",
  "mcu_short": "328P",
- "rev": "2.1",
+ "rev": "2.2",
  "project": "JetKVM_ATX_328P",
  "kicad_version": "10.0.9",
  "power_nets": [
@@ -359,8 +359,8 @@
   {
    "ref": "J3",
    "lib_id": "Connector_Generic:Conn_01x08",
-   "value": "ATX_IN",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left",
+   "value": "ATX_FP",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
    "uuid": "ecc64470-e4f2-4dd0-9b75-e5af98477f8c",
    "pins": {
     "1": "BTN_RST_1",
@@ -373,24 +373,6 @@
     "8": "LED_PWR_N"
    },
    "note": "from motherboard front-panel header"
-  },
-  {
-   "ref": "J4",
-   "lib_id": "Connector_Generic:Conn_01x08",
-   "value": "ATX_OUT",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical_SMD_Pin1Left",
-   "uuid": "8b44a1e2-c6df-4fae-9b87-6a44bc673c3b",
-   "pins": {
-    "1": "BTN_RST_1",
-    "2": "BTN_RST_2",
-    "3": "BTN_PWR_1",
-    "4": "BTN_PWR_2",
-    "5": "LED_HDD_P",
-    "6": "LED_HDD_N",
-    "7": "LED_PWR_P",
-    "8": "LED_PWR_N"
-   },
-   "note": "to case buttons/LEDs (pass-through, parallel to J3)"
   },
   {
    "ref": "J5",
@@ -494,7 +476,7 @@
    "ref": "J6",
    "lib_id": "Connector_Generic:Conn_01x02",
    "value": "PWR",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
    "uuid": "bb48c86f-950f-4d19-8044-90f41744c2fe",
    "pins": {
     "1": "+5V",
@@ -621,8 +603,7 @@
   ],
   "BTN_PWR_1": [
    "U2.4",
-   "J3.3",
-   "J4.3"
+   "J3.3"
   ],
   "U3_A": [
    "U3.1",
@@ -634,8 +615,7 @@
   ],
   "BTN_RST_1": [
    "U3.4",
-   "J3.1",
-   "J4.1"
+   "J3.1"
   ],
   "U4_A": [
    "U4.1",
@@ -643,8 +623,7 @@
   ],
   "LED_HDD_N": [
    "U4.2",
-   "J3.6",
-   "J4.6"
+   "J3.6"
   ],
   "U4_E": [
    "U4.3",
@@ -660,8 +639,7 @@
   ],
   "LED_PWR_N": [
    "U5.2",
-   "J3.8",
-   "J4.8"
+   "J3.8"
   ],
   "U5_E": [
    "U5.3",
@@ -681,23 +659,19 @@
   ],
   "LED_HDD_P": [
    "R7.1",
-   "J3.5",
-   "J4.5"
+   "J3.5"
   ],
   "LED_PWR_P": [
    "R8.1",
-   "J3.7",
-   "J4.7"
+   "J3.7"
   ],
   "BTN_PWR_2": [
    "R9.2",
-   "J3.4",
-   "J4.4"
+   "J3.4"
   ],
   "BTN_RST_2": [
    "R10.2",
-   "J3.2",
-   "J4.2"
+   "J3.2"
   ]
  },
  "notes": "All components SMD; J1 RJ12 is THT (no SMD 6P6C footprint in KiCad lib). Flashing via ISP (J2) only, as in the original design."
