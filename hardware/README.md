@@ -33,9 +33,24 @@ Two KiCad 10 boards built from the original `JetKVM_ATX_circuit_diagram.pdf`. Bo
 | `<board>_schematic.pdf` | Schematic |
 | `fab/<board>_gerbers.zip` | Gerbers and Excellon drill file, ready to upload |
 | `fab/*_bom.csv`, `fab/*_cpl.csv` | BOM and pick-and-place (positions in mm) |
+| `fab/*_bom_digikey.csv` | BOM for Digi-Key's BOM Manager (see [Ordering from Digi-Key](#ordering-from-digi-key)) |
 | `images/` | 3D renders |
 
 Firmware for both boards: [../firmware](../firmware/README.md) (PlatformIO).
+
+## Ordering from Digi-Key
+
+`fab/<board>_bom_digikey.csv` gives a Digi-Key-stocked manufacturer part number for every part, with quantities per board, plus the 4 J5 jumper shunts. Upload it in Digi-Key's BOM Manager (myLists > BOM Manager) and set the build quantity to the number of boards. The column names match Digi-Key's import fields. The Customer Reference (board plus designators, e.g. `328P R5,R6`) is printed on each bag.
+
+Digi-Key doesn't stock three of the parts named in the KiCad BOM, so the Digi-Key BOM uses these substitutes:
+
+| Part | KiCad BOM | Digi-Key BOM | Why it fits |
+|---|---|---|---|
+| D1, D2 | B5819W | Diodes Inc. 1N5819HW-7-F | Same 40 V / 1 A Schottky, SOD-123 |
+| U2-U5 | EL817S1(C) | Lite-On LTV-817S-TA1-C | Gull-wing 4-SMD, CTR rank C (200-400%); KiCad's own pairing for this footprint |
+| J7 (32U4) | HRO TYPE-C-31-M-12 | GCT USB4105-GF-A | Same locating holes and shell stakes; the HRO pads cover about 80% of the GCT land pattern |
+
+Y1 is an 18 pF-load crystal (Abracon ABM8-16.000MHZ-B2-T). With C1/C2 = 22 pF it runs some tens of ppm fast, far inside what UART and USB tolerate. The part numbers were checked against Digi-Key listings in December 2026; stock changes, so BOM Manager may offer alternates. The part table is `generator/parts_digikey.json`. `export_fab.sh` regenerates the CSVs with `gen_bom_digikey.py`, which stops with an error if a part on the board has no entry in the table.
 
 ## Connectors
 
@@ -57,7 +72,7 @@ J6 gives an external controller its GND reference. Pin 1 is the board's +5V rail
 
 ## Operating modes
 
-**Onboard MCU (default):** fit 4 jumper shunts on J5 (1-2, 3-4, 5-6, 7-8). The shunts are not in the BOM; use standard 2.54 mm ones. The MCU drives the optocouplers on these GPIOs:
+**Onboard MCU (default):** fit 4 jumper shunts on J5 (1-2, 3-4, 5-6, 7-8). The KiCad BOM leaves the shunts out; the Digi-Key BOM includes them (standard 2.54 mm shunts). The MCU drives the optocouplers on these GPIOs:
 
 | Signal | J5 pin (MCU side) | ATmega328P | ATmega32U4 |
 |---|---|---|---|
@@ -95,7 +110,7 @@ print("power LED", "on" if pled.is_pressed else "off")
 
 ```sh
 generator/build_all.sh               # both boards (or: build_all.sh atmega328p)
-generator/export_fab.sh              # Gerbers, drill, BOM, CPL, PDF, renders
+generator/export_fab.sh              # Gerbers, drill, BOMs, CPL, PDF, renders
 ```
 
 `build_all.sh` rebuilds the schematic, places the board, routes it with `router.py` (a small built-in 2-layer A* router, one to two minutes per board), pours GND, and exits non-zero unless the netlist matches the spec and ERC, DRC and schematic parity are clean. Re-running it overwrites manual edits made in KiCad. If you would rather hand-polish the routing, edit in KiCad and stop using the scripts.

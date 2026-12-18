@@ -1,0 +1,185 @@
+{
+ "_comment": [
+  "Digi-Key orderable part for each (value, footprint) pair in the variant specs; gen_bom_digikey.py",
+  "fails if a part on a board has no entry here. extras are ordered with every board but are not on the PCB.",
+  "Every manufacturer part number was checked against Digi-Key listings in December 2026."
+ ],
+ "parts": [
+  {
+   "value": "22pF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21C220JBANNNC",
+   "description": "CAP CER 22PF 50V C0G 0805"
+  },
+  {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B104KBCNNNC",
+   "description": "CAP CER 0.1UF 50V X7R 0805"
+  },
+  {
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21B105KBFNNNE",
+   "description": "CAP CER 1UF 50V X7R 0805"
+  },
+  {
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "mpn": "CL21A106KAYNNNE",
+   "description": "CAP CER 10UF 25V X5R 0805"
+  },
+  {
+   "value": "22",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-0722RL",
+   "description": "RES 22 OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "110",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-07110RL",
+   "description": "RES 110 OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "220",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-07220RL",
+   "description": "RES 220 OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "620",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-07620RL",
+   "description": "RES 620 OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "1.5k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-071K5L",
+   "description": "RES 1.5K OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-075K1L",
+   "description": "RES 5.1K OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "manufacturer": "YAGEO",
+   "mpn": "RC0805FR-0710KL",
+   "description": "RES 10K OHM 1% 1/8W 0805"
+  },
+  {
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "manufacturer": "Diodes Incorporated",
+   "mpn": "1N5819HW-7-F",
+   "description": "DIODE SCHOTTKY 40V 1A SOD123",
+   "note": "Replaces B5819W (not stocked at Digi-Key): same 40 V / 1 A Schottky in SOD-123"
+  },
+  {
+   "value": "JetKVM",
+   "footprint": "Connector_RJ:RJ12_Amphenol_54601-x06_Horizontal",
+   "manufacturer": "Amphenol ICC (FCI)",
+   "mpn": "54601-906WPLF",
+   "description": "CONN MOD JACK 6P6C R/A UNSHLD"
+  },
+  {
+   "value": "AVR-ISP",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC003DAAN-RC",
+   "description": "CONN HEADER VERT 6POS 2.54MM (2x3)"
+  },
+  {
+   "value": "ATX_FP",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC008SAAN-RC",
+   "description": "CONN HEADER VERT 8POS 2.54MM (1x8)"
+  },
+  {
+   "value": "MCU_LINK",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC004DAAN-RC",
+   "description": "CONN HEADER VERT 8POS 2.54MM (2x4)"
+  },
+  {
+   "value": "PWR",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC002SAAN-RC",
+   "description": "CONN HEADER VERT 2POS 2.54MM (1x2)"
+  },
+  {
+   "value": "USB-C",
+   "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "manufacturer": "GCT",
+   "mpn": "USB4105-GF-A",
+   "description": "CONN RCPT USB2.0 TYPE-C 16POS SMD R/A",
+   "note": "Replaces HRO TYPE-C-31-M-12 (not stocked at Digi-Key): same locating holes and shell stakes; the HRO pads cover about 80% of the GCT land pattern"
+  },
+  {
+   "value": "Reset",
+   "footprint": "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92",
+   "manufacturer": "C&K",
+   "mpn": "PTS645SM43SMTR92 LFS",
+   "description": "SWITCH TACTILE SPST-NO 0.05A 12V"
+  },
+  {
+   "value": "ATmega328P-AU",
+   "footprint": "Package_QFP:TQFP-32_7x7mm_P0.8mm",
+   "manufacturer": "Microchip Technology",
+   "mpn": "ATMEGA328P-AU",
+   "description": "IC MCU 8BIT 32KB FLASH 32TQFP"
+  },
+  {
+   "value": "ATmega32U4-AU",
+   "footprint": "Package_QFP:TQFP-44_10x10mm_P0.8mm",
+   "manufacturer": "Microchip Technology",
+   "mpn": "ATMEGA32U4-AU",
+   "description": "IC MCU 8BIT 32KB FLASH 44TQFP"
+  },
+  {
+   "value": "PC817",
+   "footprint": "Package_DIP:SMDIP-4_W9.53mm",
+   "manufacturer": "Lite-On Inc.",
+   "mpn": "LTV-817S-TA1-C",
+   "description": "OPTOISO 5KV TRANSISTOR 4-SMD GULL WING",
+   "note": "Replaces EL817S1(C) (not stocked at Digi-Key): gull-wing package and CTR rank C (200-400%), the part KiCad pairs with this footprint"
+  },
+  {
+   "value": "16MHz",
+   "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "manufacturer": "Abracon LLC",
+   "mpn": "ABM8-16.000MHZ-B2-T",
+   "description": "CRYSTAL 16.0000MHZ 18PF SMD 3225",
+   "note": "18 pF load: with the 22 pF caps it runs some tens of ppm fast, far inside what UART and USB tolerate"
+  }
+ ],
+ "extras": [
+  {
+   "designator": "",
+   "customer_reference": "J5 jumpers",
+   "qty": 4,
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "SPC02SYAN",
+   "description": "CONN SHUNT 2POS GOLD 2.54MM",
+   "note": "Not placed on the PCB: jumpers for J5 1-2, 3-4, 5-6, 7-8 (onboard MCU mode)"
+  }
+ ]
+}
