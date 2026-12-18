@@ -1,6 +1,6 @@
 #!/bin/sh
 # Fabrication outputs for one or more variants (default: all), from the
-# boards build_all.sh produced: Gerbers + drill (folder and zip), BOM,
+# boards build_all.sh produced: Gerbers + drill (folder and zip), BOMs (KiCad and Digi-Key),
 # pick-and-place, schematic PDF and 3D renders.
 #   ./export_fab.sh [atmega32u4] [atmega328p]
 set -e
@@ -19,6 +19,7 @@ for v in $VARIANTS; do
     kicad-cli pcb export pos --format csv --units mm --side both -o $D/fab/${PRJ}_cpl.csv $D/$PRJ.kicad_pcb >/dev/null
     kicad-cli sch export bom --fields 'Reference,Value,Footprint,${QUANTITY},MPN' --labels Designator,Value,Footprint,Qty,MPN \
         --group-by Value,Footprint --ref-range-delimiter '' -o $D/fab/${PRJ}_bom.csv $D/$PRJ.kicad_sch >/dev/null
+    JETKVM_VARIANT=$v python3 gen_bom_digikey.py $D/fab/${PRJ}_bom_digikey.csv
     kicad-cli sch export pdf -o $D/${PRJ}_schematic.pdf $D/$PRJ.kicad_sch >/dev/null
     # high quality casts odd shadows on the bottom view, so the bottom uses basic
     kicad-cli pcb render --side top --width 1600 --height 1000 --quality high -o $D/images/top.png $D/$PRJ.kicad_pcb >/dev/null
